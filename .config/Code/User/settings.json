@@ -63,5 +63,6 @@
         "wsl.localhost"
     ],
     "claudeCode.hideOnboarding": true,
-    "chat.sessionSync.enabled": true
+    "chat.sessionSync.enabled": true,
+    "git.ignoreRebaseWarning": true
 }
