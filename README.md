@@ -19,7 +19,11 @@ Complete personal rice and configuration setup for Omarchy Linux with Hyprland.
 - `.config/Code/User/`: VS Code keybindings and settings for integrated terminal and editor navigation.
 - `.config/fastfetch/`: Fastfetch configuration with custom logo and color definitions.
 - `.local/bin/`: Custom scripts (`omarchy-show-logo`).
-- `system/`: Reference bootloader (`limine.conf`) and OS release configs.
+- `system/`: Reference bootloader (`limine.conf`) and OS release configs, plus restore-only snapshots: `pkglist-explicit.txt` / `pkglist-aur.txt` (`pacman -Qqe` / `-Qqm`) and `dconf.ini` (`dconf load / < system/dconf.ini`).
+- `.config/nvim`, `tmux`, `gtk-3.0`, `git`, shell dotfiles (`.zshrc`, `.p10k.zsh`, `.XCompose`, ...) and the omadeck plugin (cloned from github.com/iryzhkov/omarchy-omadeck, with a local `Carousel.qml` change).
+
+## Coming back from another distro
+Install codeswotOS/Omarchy, then `git clone git@github.com:codeswot/dotfiles ~/dotfiles`, copy the `.config`, `.local` and home dotfiles back over `~`, reinstall packages with `yay -S --needed - < system/pkglist-explicit.txt`, and run `./restore-system.sh` for branding.
 
 ## Installation on New PC
 ```bash

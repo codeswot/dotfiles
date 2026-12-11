@@ -1,0 +1,11 @@
+android-studio
+ardia-bin
+dnsglobe-bin
+dnsglobe-debug
+infisical-bin
+infisical-bin-debug
+python312
+python312-debug
+swift-bin
+ventoy-bin
+ventoy-bin-debug
