@@ -16,6 +16,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -92,7 +93,7 @@ BarWidget {
   Component.onCompleted: applySettings()
 
   // ------------------------------------------------------------- looks
-  readonly property color panelFg: bar ? bar.foreground : Color.foreground
+  readonly property color panelFg: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(panelFg, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
@@ -102,7 +103,7 @@ BarWidget {
   // states you can forget you are in and the cost of forgetting is a missed
   // message. It is the theme's own urgent, so it is whatever red that theme
   // has rather than one picked here.
-  readonly property color silencedColour: bar ? bar.urgent : Color.urgent
+  readonly property color silencedColour: bar ? bar.urgent : Commons.Color.urgent
 
   // No Omarchy theme carries an amber, so snooze takes the same colour turned
   // towards yellow - close enough to read as "less than stopped", and it moves
@@ -403,7 +404,7 @@ BarWidget {
     Indicator {
       visible: !pager.hasState
       text: pager.bellOff
-      colour: pager.bar ? pager.bar.barForeground : Color.foreground
+      colour: pager.bar ? pager.bar.barForeground : Commons.Color.foreground
       quiet: true
       tooltipText: "Silence notifications - right-click for options"
     }
@@ -911,7 +912,7 @@ BarWidget {
     property string title: ""
     property string meta: ""
     property string detail: ""
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property color metaColour: Qt.darker(foreground, 1.4)
     property string fontFamily: Style.font.family
     property real iconSize: Style.font.display
@@ -974,7 +975,7 @@ BarWidget {
           implicitHeight: detailText.implicitHeight + Style.space(4)
           anchors.verticalCenter: parent.verticalCenter
           color: "transparent"
-          borderSpec: Border.controlSpec("normal", heroRoot.foreground, Color.accent)
+          borderSpec: Border.controlSpec("normal", heroRoot.foreground, Commons.Color.accent)
           radius: Style.cornerRadius
 
           Text {

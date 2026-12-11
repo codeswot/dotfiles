@@ -15,7 +15,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 import qs.Commons
-
+import qs.Commons as Commons
 import "Store.js" as Store
 import "Layout.js" as Layout
 import "Markup.js" as Markup
@@ -40,7 +40,7 @@ Item {
   // notification background rather than a setting: if the card is light, the
   // icon meant for light backgrounds is the one that will read on it.
   readonly property bool lightTheme: {
-    var c = Color.notifications.background
+    var c = Commons.Color.notifications.background
     return (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) > 0.5
   }
 
@@ -1959,7 +1959,7 @@ Item {
               anchors.verticalCenter: parent.verticalCenter
               text: strip.modelData.label
               elide: Text.ElideRight
-              color: Color.notifications.text
+              color: Commons.Color.notifications.text
               opacity: 0.7
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
@@ -1974,19 +1974,19 @@ Item {
               width: pillText.implicitWidth + Style.space(20)
               radius: height / 2
               color: strip.over
-                     ? Qt.rgba(Color.notifications.border.r, Color.notifications.border.g,
-                               Color.notifications.border.b, 0.9)
-                     : Color.notifications.background
+                     ? Qt.rgba(Commons.Color.notifications.border.r, Commons.Color.notifications.border.g,
+                               Commons.Color.notifications.border.b, 0.9)
+                     : Commons.Color.notifications.background
               border.width: 1
-              border.color: Qt.rgba(Color.notifications.border.r, Color.notifications.border.g,
-                                    Color.notifications.border.b, strip.over ? 0.9 : 0.38)
+              border.color: Qt.rgba(Commons.Color.notifications.border.r, Commons.Color.notifications.border.g,
+                                    Commons.Color.notifications.border.b, strip.over ? 0.9 : 0.38)
               Behavior on color { ColorAnimation { duration: 120 } }
 
               Text {
                 id: pillText
                 anchors.centerIn: parent
                 text: (strip.isAll ? "Clear all" : "Clear") + "  " + strip.modelData.count
-                color: strip.over ? Color.notifications.background : Color.notifications.text
+                color: strip.over ? Commons.Color.notifications.background : Commons.Color.notifications.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.bodySmall
               }

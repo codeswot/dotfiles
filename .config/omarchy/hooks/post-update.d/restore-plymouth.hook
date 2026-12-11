@@ -1,16 +1,10 @@
 #!/bin/bash
 
-# omarchy plymouth set writes into package-owned files under
-# /usr/share/plymouth/themes/omarchy, so every Omarchy package update resets
-# the boot/unlock screen to stock. Re-apply the codeswot one when that happens.
+# Omarchy updates reset root-owned branding: /etc/os-release, the limine
+# bootloader header, and the Plymouth boot screen (package-owned files under
+# /usr/share/plymouth/themes/omarchy). Re-apply the {C}odeswot versions.
 
-theme=codeswot
-
-case $(omarchy-plymouth-current) in
-  "$theme" | "{c}odeswot") exit 0 ;;
-esac
-
-if ! omarchy plymouth set by theme "$theme"; then
-  omarchy-notification-send -u critical -g 󰌾 "Boot screen reset to Omarchy" \
-    "Couldn't restore the codeswot boot screen. Run: omarchy plymouth set by theme $theme"
+if ! "$HOME/dotfiles/restore-system.sh"; then
+  omarchy-notification-send -u critical -g 󰌾 "System branding reset to Omarchy" \
+    "Couldn't restore {C}odeswot branding. Run: ~/dotfiles/restore-system.sh"
 fi

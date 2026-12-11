@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -14,7 +15,7 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: "{C}"
-    foreground: Color.accent
+    foreground: Commons.Color.accent
     horizontalMargin: 7.5
     onPressed: function(button) {
       if (!root.bar) return

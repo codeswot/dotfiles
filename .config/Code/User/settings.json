@@ -64,5 +64,9 @@
     ],
     "claudeCode.hideOnboarding": true,
     "chat.sessionSync.enabled": true,
-    "git.ignoreRebaseWarning": true
+    "git.ignoreRebaseWarning": true,
+    "python.analysis.excludeLibraryDiagnostics": true,
+    "terminal.integrated.tabs.location": "left",
+    "claudeCode.focusView": false,
+    "window.density.layout": "compact"
 }
